@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap');
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Orbitron', sans-serif;
+}
+
+body{
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0f2027;
+}
+
+/* BOTÃO */
+.btn{
+  position: relative;
+  padding: 18px 50px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  letter-spacing: 2px;
+  border-radius: 40px;
+  overflow: hidden; /* 🔥 impede o bug */
+}
+
+/* BORDA ANIMADA */
+.btn::before{
+  content: "";
+  position: absolute;
+  inset: -2px; /* cria a borda */
+  background: linear-gradient(
+    60deg,
+    #00f0ff,
+    #ff00c8,
+    #00ff9d,
+    #00f0ff
+  );
+  animation: rotate 4s linear infinite;
+  z-index: 0;
+}
+
+/* FUNDO DO BOTÃO */
+.btn::after{
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: #0f2027;
+  border-radius: 40px;
+  z-index: 1;
+}
+
+/* TEXTO */
+.btn span{
+  position: relative;
+  z-index: 2;
+}
+
+/* HOVER */
+.btn:hover{
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00f0ff, 0 0 30px #ff00c8;
+}
+
+/* ANIMAÇÃO */
+@keyframes rotate{
+  0%{
+    transform: rotate(0deg);
+  }
+  100%{
+    transform: rotate(360deg);
+  }
+}
